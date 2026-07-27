@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Techno City | Premium Laptops & Expert Repairs Colombo</title>
+  
+  <!-- Font Awesome Icons & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================
+       1. COLOR PALETTE & RESET
+       ========================================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --primary-blue: #0284c7;     /* Tech Blue */
+      --neon-cyan: #06b6d4;        /* Bright Cyan */
+      --dark-bg: #090d16;          /* Deep Tech Dark */
+      --card-bg: #111827;          /* Slate Card BG */
+      --text-white: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-gold: #f59e0b;
+      --gradient: linear-gradient(135deg, #0284c7 0%, #06b6d4 100%);
+    }
+
+    body {
+      background-color: var(--dark-bg);
+      color: var(--text-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--dark-bg); }
+    ::-webkit-scrollbar-thumb { background: var(--primary-blue); border-radius: 4px; }
+
+    /* ==========================================
+       2. NAVIGATION BAR
+       ========================================== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 8%;
+      background: rgba(9, 13, 22, 0.95);
+      backdrop-filter: blur(15px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .logo {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo i { color: var(--neon-cyan); }
+
+    .logo span {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover { color: var(--neon-cyan); }
+
+    .btn-repair {
+      background: var(--gradient);
+      color: #fff;
+      padding: 0.7rem 1.6rem;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-repair:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(6, 182, 212, 0.4);
+    }
+
+    /* ==========================================
+       3. HERO SECTION
+       ========================================== */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 85vh;
+      padding: 3rem 8%;
+      background: radial-gradient(circle at 80% 20%, rgba(2, 132, 199, 0.2) 0%, transparent 50%);
+    }
+
+    .hero-text {
+      max-width: 52%;
+    }
+
+    .tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.4rem 1.2rem;
+      background: rgba(6, 182, 212, 0.15);
+      border: 1px solid var(--neon-cyan);
+      border-radius: 20px;
+      color: var(--neon-cyan);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+
+    .hero-text h1 {
+      font-size: 3.5rem;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+      font-weight: 800;
+    }
+
+    .hero-text h1 span {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-text p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1.2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: #fff;
+      padding: 0.9rem 2.2rem;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      padding: 0.9rem 2.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .btn-primary:hover, .btn-secondary:hover { transform: translateY(-3px); }
+    .btn-secondary:hover { border-color: var(--neon-cyan); background: rgba(6, 182, 212, 0.1); }
+
+    .hero-image {
+      max-width: 44%;
+      position: relative;
+    }
+
+    .hero-image img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* ==========================================
+       4. SERVICES SECTION
+       ========================================== */
+    .services {
+      padding: 6rem 8%;
+      background: #0d1322;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      font-weight: 800;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 3.5rem;
+      font-size: 1.05rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: var(--card-bg);
+      padding: 2.5rem 1.8rem;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      text-align: left;
+      transition: all 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .icon-box {
+      width: 60px;
+      height: 60px;
+      background: rgba(6, 182, 212, 0.15);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: var(--neon-cyan);
+      margin-bottom: 1.5rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ==========================================
+       5. FEATURED LAPTOPS (SALES)
+       ========================================== */
+    .products {
+      padding: 6rem 8%;
+      text-align: center;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover { transform: translateY(-5px); }
+
+    .product-img {
+      height: 200px;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 1.5rem;
+    }
+
+    .product-info h4 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-info .price {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--neon-cyan);
+      margin-bottom: 1rem;
+    }
+
+    .product-info ul {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .product-info ul li {
+      margin-bottom: 0.4rem;
+    }
+
+    .product-info ul li i {
+      color: var(--neon-cyan);
+      margin-right: 6px;
+    }
+
+    /* ==========================================
+       6. REPAIR BOOKING & CONTACT FORM
+       ========================================== */
+    .contact {
+      padding: 6rem 8%;
+      background: #0d1322;
+      display: flex;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .contact-info { max-width: 45%; }
+    .contact-info h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+    .contact-info p { color: var(--text-muted); margin-bottom: 2rem; }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-item i {
+      width: 50px;
+      height: 50px;
+      background: rgba(6, 182, 212, 0.15);
+      color: var(--neon-cyan);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .contact-form {
+      flex: 1;
+      background: var(--card-bg);
+      padding: 2.5rem;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      background: rgba(9, 13, 22, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--neon-cyan);
+    }
+
+    /* ==========================================
+       7. FOOTER
+       ========================================== */
+    footer {
+      background: #050810;
+      padding: 4rem 8% 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-col h4 { font-size: 1.1rem; margin-bottom: 1.2rem; color: #fff; }
+    .footer-col p { color: var(--text-muted); font-size: 0.9rem; }
+    .footer-col ul li { margin-bottom: 0.8rem; }
+    .footer-col ul li a { color: var(--text-muted); transition: 0.3s; font-size: 0.95rem; }
+    .footer-col ul li a:hover { color: var(--neon-cyan); }
+
+    .social-links { display: flex; gap: 1rem; margin-top: 1.2rem; }
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.3s;
+    }
+    .social-links a:hover { background: var(--neon-cyan); color: #000; }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 900px) {
+      .hero { flex-direction: column; text-align: center; padding-top: 4rem; }
+      .hero-text { max-width: 100%; margin-bottom: 3rem; }
+      .hero-image { max-width: 100%; }
+      .hero-btns { justify-content: center; }
+      .contact { flex-direction: column; }
+      .contact-info { max-width: 100%; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-laptop-code"></i>
+      <span>THE TECHNO CITY</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Repair Services</a></li>
+      <li><a href="#laptops">Laptops</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn-repair">Book Repair</a>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <div class="tagline"><i class="fa-solid fa-check-circle"></i> Colombo's Trusted Tech Store</div>
+      <h1>Buy Best Laptops & <span>Fast Repair Service</span></h1>
+      <p>Your one-stop destination in Bambalapitiya for brand new laptops, original accessories, and expert chip-level motherboard repair services.</p>
+      
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="scrollSection('laptops')">View Laptop Deals</button>
+        <button class="btn-secondary" onclick="scrollSection('contact')">Book Repair Service</button>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=80" alt="Laptop Repair & Sales" />
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section class="services" id="services">
+    <h2 class="section-title">Laptop Repair & Services</h2>
+    <p class="section-subtitle">Quick turnaround time with genuine replacement warranty</p>
+    
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="icon-box"><i class="fa-solid fa-microchip"></i></div>
+        <h3>Motherboard Chip Repair</h3>
+        <p>Advanced BGA chip repair, power IC replacement, and liquid damage recovery.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon-box"><i class="fa-solid fa-desktop"></i></div>
+        <h3>Display Screen Replacement</h3>
+        <p>Original FHD & 4K LED/OLED screen replacements for ASUS, Dell, HP, Lenovo & MacBooks.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon-box"><i class="fa-solid fa-battery-full"></i></div>
+        <h3>Battery & Charger Upgrade</h3>
+        <p>100% genuine replacement batteries and high-wattage original power adapters.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon-box"><i class="fa-solid fa-hard-drive"></i></div>
+        <h3>NVMe SSD & RAM Upgrade</h3>
+        <p>Supercharge your slow laptop performance with ultra-fast SSD and High-Speed RAM upgrades.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED LAPTOPS SECTION -->
+  <section class="products" id="laptops">
+    <h2 class="section-title">Featured Brand New Laptops</h2>
+    <p class="section-subtitle">Available with Company Warranty & Island-wide Delivery</p>
+
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=600&q=80" class="product-img" alt="ASUS ROG Gaming Laptop">
+        <div class="product-info">
+          <h4>ASUS ROG Strix G16</h4>
+          <div class="price">LKR 425,000</div>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Intel Core i7 13th Gen</li>
+            <li><i class="fa-solid fa-check"></i> RTX 4060 8GB Graphics</li>
+            <li><i class="fa-solid fa-check"></i> 16GB DDR5 RAM / 1TB SSD</li>
+          </ul>
+          <button class="btn-primary" style="width: 100%;" onclick="inquireProduct('ASUS ROG Strix')">Inquire Now</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80" class="product-img" alt="Apple MacBook Air M2">
+        <div class="product-info">
+          <h4>Apple MacBook Air M2</h4>
+          <div class="price">LKR 345,000</div>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Apple M2 Chip 8-Core CPU</li>
+            <li><i class="fa-solid fa-check"></i> 8GB Unified RAM / 256GB SSD</li>
+            <li><i class="fa-solid fa-check"></i> 13.6-inch Liquid Retina</li>
+          </ul>
+          <button class="btn-primary" style="width: 100%;" onclick="inquireProduct('MacBook Air M2')">Inquire Now</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1544731612-de7f96afe55f?auto=format&fit=crop&w=600&q=80" class="product-img" alt="HP Pavilion Laptop">
+        <div class="product-info">
+          <h4>HP Pavilion 15 Modern</h4>
+          <div class="price">LKR 215,000</div>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Intel Core i5 12th Gen</li>
+            <li><i class="fa-solid fa-check"></i> 16GB RAM / 512GB NVMe SSD</li>
+            <li><i class="fa-solid fa-check"></i> Intel Iris Xe Graphics</li>
+          </ul>
+          <button class="btn-primary" style="width: 100%;" onclick="inquireProduct('HP Pavilion 15')">Inquire Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & LOCATION SECTION -->
+  <section class="contact" id="contact">
+    <div class="contact-info">
+      <h2>Visit Our Shop / Service Center</h2>
+      <p>Bring your laptop for a free diagnostic check or call us for pricing and inquiries.</p>
+      
+      <div class="info-item">
+        <i class="fa-solid fa-location-dot"></i>
+        <div>
+          <h4>Store Address</h4>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">
+            404, Galle Road, Bambalapitiya,<br/>
+            Colombo 04, Sri Lanka.
+          </p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <i class="fa-solid fa-phone"></i>
+        <div>
+          <h4>Call / WhatsApp</h4>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">+94 11 250 0000 / +94 77 123 4567</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <i class="fa-solid fa-clock"></i>
+        <div>
+          <h4>Opening Hours</h4>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">Monday - Saturday: 9:00 AM - 7:00 PM</p>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form" onsubmit="handleRepairBooking(event)">
+      <h3 style="margin-bottom: 1.5rem;">Request Repair / Quote</h3>
+      <div class="form-group">
+        <input type="text" placeholder="Your Name" required />
+      </div>
+      <div class="form-group">
+        <input type="tel" placeholder="Phone / WhatsApp Number" required />
+      </div>
+      <div class="form-group">
+        <select required>
+          <option value="">Select Laptop Brand</option>
+          <option value="asus">ASUS</option>
+          <option value="dell">Dell</option>
+          <option value="hp">HP</option>
+          <option value="lenovo">Lenovo</option>
+          <option value="apple">Apple MacBook</option>
+          <option value="acer">Acer / MSI / Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <textarea rows="3" placeholder="Describe the problem (e.g. No display, Screen crack, Need RAM Upgrade)" required></textarea>
+      </div>
+      <button type="submit" class="btn-primary" style="width: 100%;">Submit Booking Request</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-col">
+        <div class="logo">
+          <i class="fa-solid fa-laptop-code"></i>
+          <span>THE TECHNO CITY</span>
+        </div>
+        <p style="margin-top: 1rem;">Leading Laptop Sales & Service Center in Colombo. Delivering genuine products and trusted motherboard repairs.</p>
+        <div class="social-links">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Motherboard Repair</a></li>
+          <li><a href="#services">Screen Replacement</a></li>
+          <li><a href="#services">Battery Replacement</a></li>
+          <li><a href="#services">SSD / RAM Upgrade</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#laptops">Laptop Shop</a></li>
+          <li><a href="#services">Service Center</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Store Location</h4>
+        <p><i class="fa-solid fa-map-pin" style="color: var(--neon-cyan);"></i> 404, Galle Road, Bambalapitiya, Colombo 04.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 The Techno City. All Rights Reserved. Designed for Colombo Tech Hub.</p>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    function scrollSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function inquireProduct(laptopName) {
+      alert("💻 Thank you for inquiring about " + laptopName + "! Please contact our Bambalapitiya showroom at +94 11 250 0000 for stock availability and discounts.");
+    }
+
+    function handleRepairBooking(event) {
+      event.preventDefault();
+      alert("🔧 Your repair request has been submitted successfully! Our Techno City technicians from Bambalapitiya branch will contact you shortly.");
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
